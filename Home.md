@@ -8,7 +8,7 @@ GEM clustering algorithm (found in GEMPlane.cxx, function GEMDecode):
 1. Step 1: Strip selection;  
 For each plane are selected strips which are part of this plane. 
 These strips are checked not to be duplicates of other strips.
-Then the strips deconvolution (the calculation of the strip amplitude from the three first ADC samples) is done. During this step, the pulse shape is also checked. The hit is flagged as "good" if 0<=ADC[0]<ADC[1]<ADC[2]. 
+Then the strips deconvolution (the calculation of the strip amplitude from the three first ADC samples) is done. During this step, the pulse shape is also checked. The hit is flagged as "good" if $0<=ADC[0]<ADC[1]<ADC[2]$. 
 The strips are rejected if the sum of the three first samples is zero. 
 All remaining strips after this rejection step are selected for clustering, unless the "check pulse shape"" flag is activated in the database, in which case only the strips which have been flagged as "good" during the deconvolution are selected.  
 Between the strip selection and the clustering, the strips are sorted by increasing channel number. This step is mandatory for a correct clustering.  
