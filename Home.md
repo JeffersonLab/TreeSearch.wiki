@@ -8,7 +8,7 @@ GEM clustering algorithm (found in GEMPlane.cxx, function GEMDecode):
 1. Step 1: Strip selection;  
 For each plane are selected strips which are part of this plane. 
 These strips are checked not to be duplicates of other strips.
-Then the strips deconvolution (the calculation of the strip amplitude from the three first ADC samples) is done. During this step, the pulse shape is also checked. The hit is flagged as "good" if $0<=ADC[0]<ADC[1]<ADC[2]$. 
+Then the strips deconvolution (the calculation of the strip amplitude from the three first ADC samples) is done. During this step, the pulse shape is also checked. The hit is flagged as "good" if 0<=ADC[0]<ADC[1]<ADC[2]. 
 The strips are rejected if the sum of the three first samples is zero. 
 All remaining strips after this rejection step are selected for clustering, unless the "check pulse shape"" flag is activated in the database, in which case only the strips which have been flagged as "good" during the deconvolution are selected.  
 Between the strip selection and the clustering, the strips are sorted by increasing channel number. This step is mandatory for a correct clustering.  
@@ -22,6 +22,10 @@ From the outcome of this step is determined the hit "type". This type is 0 if th
 3. Step 3: Cluster position and time calculation;  
 After we have defined the size of a hit, we compute its position and its ADC sum. 
 The position is the sum of the strips positions weighted by their ADC value, divided by the ADC sum. 
-If we are processing a simulation the hit time, the hit MC is calculated
-
+If the algorithm is processing Monte Carlo, the hit MC time is also determined, as the time of the earliest strip. The MC position is also calculated, as the mean MC position of the strips. 
+If the hit contains a "primary strip" (i.e., due to a primary particle), the time and position are calculated as the time and position of this primary strip. 
+At the end, the hit information stored is the following:
+Position, ADC sum, size, type, and resolution.
+If the algorithm is processing Monte Carlo, the follwing information is also stored:
+MC track (>0 if primary, 0 otherwise), MC position, MC time, Number of background hits (highest number of hits overlapping for each strip of the cluster).
 
