@@ -20,12 +20,12 @@ If any of the splitting steps is unsuccessful, the cluster is kept intact.
 From the outcome of this step is determined the hit "type". This type is 0 if the hit was not larger than the maximal size in the first place. If a maximum not followed by any lower ADC strip is found, the hit is type 1. If the maximum is followed by a lower ADC strips, but no local minimum may be found (i.e. followed by higher ADC strips), the hit is type 2. If a hit is split, the hit before the minimum is type 3. The type of hit(s) after the minimum depend of the outcome of the hit splitting procedure.
 
 3. Step 3: Cluster position and time calculation;  
-After we have defined the size of a hit, we compute its position and its ADC sum. 
+After we have defined the size of a hit, we compute its position, its time, and its ADC sum. 
 The position is the sum of the strips positions weighted by their ADC value, divided by the ADC sum. 
 If the algorithm is processing Monte Carlo, the hit MC time is also determined, as the time of the earliest strip. The MC position is also calculated, as the mean MC position of the strips. 
 If the hit contains a "primary strip" (i.e., due to a primary particle), the time and position are calculated as the time and position of this primary strip. 
 At the end, the hit information stored is the following:
-Position, ADC sum, size, type, and resolution.
-If the algorithm is processing Monte Carlo, the follwing information is also stored:
+position, time, ADC sum, size, type, and resolution.
+If the algorithm is processing Monte Carlo, the following information is also stored:
 MC track (>0 if primary, 0 otherwise), MC position, MC time, Number of background hits (highest number of hits overlapping for each strip of the cluster).
 
